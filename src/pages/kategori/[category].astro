@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { CATEGORIES } from '../../consts';
+import { getPostsByCategory } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return CATEGORIES.map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const posts = await getPostsByCategory(category.slug);
+---
+
+<BaseLayout title={category.label} description={category.description}>
+  <h1>{category.label}</h1>
+  <p class="lede">{category.description}</p>
+
+  {
+    posts.length === 0 ? (
+      <p class="empty">Belum ada tulisan di kategori ini.</p>
+    ) : (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </ul>
+    )
+  }
+
+  <p style="margin-top:2.5rem"><a href="/">&larr; Kembali ke beranda</a></p>
+</BaseLayout>

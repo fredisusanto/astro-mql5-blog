@@ -1,0 +1,94 @@
+{
+  "name": "mql5",
+  "scopeName": "source.mql5",
+  "patterns": [
+    { "include": "#preprocessor" },
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#constants" },
+    { "include": "#functions" }
+  ],
+  "repository": {
+    "preprocessor": {
+      "patterns": [
+        {
+          "name": "meta.preprocessor.mql5",
+          "match": "^\\s*#(include|import|define|undef|ifdef|ifndef|else|endif|property|resource)\\b.*$"
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-slash.mql5", "match": "//.*$" },
+        {
+          "name": "comment.block.mql5",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.mql5",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.mql5", "match": "\\\\." }
+          ]
+        },
+        {
+          "name": "string.quoted.single.mql5",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            { "name": "constant.character.escape.mql5", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.mql5",
+          "match": "\\b(0[xX][0-9a-fA-F]+|\\d+\\.\\d*([eE][+-]?\\d+)?|\\.\\d+([eE][+-]?\\d+)?|\\d+([eE][+-]?\\d+)?)\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.mql5",
+          "match": "\\b(if|else|for|while|do|switch|case|default|break|continue|return|new|delete|sizeof|operator|this|goto)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.mql5",
+          "match": "\\b(bool|char|uchar|short|ushort|int|uint|long|ulong|float|double|string|datetime|color|void|class|struct|enum|union|template|typename|virtual|override|const|static|extern|input|sinput|public|private|protected|final|mutable)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.mql5",
+          "match": "\\b(true|false|NULL|EMPTY_VALUE|INVALID_HANDLE|WHOLE_ARRAY|DBL_MAX|DBL_MIN|INT_MAX|INT_MIN|M_PI|PERIOD_M1|PERIOD_M5|PERIOD_M15|PERIOD_M30|PERIOD_H1|PERIOD_H4|PERIOD_D1|PERIOD_W1|PERIOD_MN1|PRICE_CLOSE|PRICE_OPEN|PRICE_HIGH|PRICE_LOW)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "entity.name.function.mql5",
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()"
+        }
+      ]
+    }
+  }
+}

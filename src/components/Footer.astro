@@ -1,0 +1,13 @@
+---
+import { SITE } from '../consts';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <p>
+    &copy; {year} {SITE.author}. Dibangun dengan Astro, di-hosting di Cloudflare Pages.
+    &nbsp;·&nbsp; <a href="/rss.xml">RSS</a>
+    &nbsp;·&nbsp; <a href="/sitemap.xml">Sitemap</a>
+  </p>
+</footer>

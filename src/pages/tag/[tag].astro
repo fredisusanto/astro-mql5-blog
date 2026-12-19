@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getAllTags, getPostsByTag } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const tags = await getAllTags();
+  return tags.map((tag) => ({
+    params: { tag: tag.slug },
+    props: { tag },
+  }));
+}
+
+const { tag } = Astro.props;
+const posts = await getPostsByTag(tag.slug);
+---
+
+<BaseLayout title={`Tag: ${tag.label}`} description={`Semua tulisan dengan tag ${tag.label}.`}>
+  <h1>Tag: {tag.label}</h1>
+  <p class="lede">{posts.length} tulisan</p>
+
+  <ul class="post-list">
+    {posts.map((post) => <PostCard post={post} />)}
+  </ul>
+
+  <p style="margin-top:2.5rem">
+    <a href="/tag/">&larr; Semua tag</a> &nbsp;·&nbsp; <a href="/">Beranda</a>
+  </p>
+</BaseLayout>

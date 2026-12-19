@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { CATEGORIES, SITE } from '../consts';
+import { getAllTags, getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+const tags = await getAllTags();
+---
+
+<BaseLayout>
+  <h1>{SITE.title}</h1>
+  <p class="lede">{SITE.description}</p>
+
+  <h2>Kategori</h2>
+  <ul>
+    {
+      CATEGORIES.map((category) => (
+        <li>
+          <a href={`/kategori/${category.slug}`}>{category.label}</a> — {category.description}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>Semua tulisan</h2>
+  {
+    posts.length === 0 ? (
+      <p class="empty">Belum ada tulisan. Tambahkan file Markdown di <code>src/content/posts/</code>.</p>
+    ) : (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    tags.length > 0 && (
+      <>
+        <h2>Tag populer</h2>
+        <ul class="tag-list">
+          {tags.map((tag) => (
+            <li>
+              <a href={`/tag/${tag.slug}`}>{tag.label}</a>
+              <span class="tag-count">{tag.count}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  <p style="margin-top:2.5rem">
+    <a href="/cari">Cari tulisan</a> &nbsp;·&nbsp; <a href="/tag">Semua tag</a> &nbsp;·&nbsp;
+    <a href="/rss.xml">RSS</a>
+  </p>
+</BaseLayout>

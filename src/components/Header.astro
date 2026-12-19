@@ -1,0 +1,27 @@
+---
+import { CATEGORIES, SITE } from '../consts';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/">{SITE.title}</a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="/" aria-current={path === '/' ? 'page' : undefined}>Beranda</a>
+      {
+        CATEGORIES.map((category) => {
+          const href = `/kategori/${category.slug}`;
+          return (
+            <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
+              {category.label}
+            </a>
+          );
+        })
+      }
+      <a href="/tag" aria-current={isActive('/tag') ? 'page' : undefined}>Tag</a>
+      <a href="/cari" aria-current={isActive('/cari') ? 'page' : undefined}>Cari</a>
+    </nav>
+  </div>
+</header>

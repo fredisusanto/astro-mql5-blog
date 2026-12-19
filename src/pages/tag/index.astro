@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllTags } from '../lib/posts';
+
+const tags = await getAllTags();
+---
+
+<BaseLayout title="Semua tag" description="Daftar seluruh tag tulisan.">
+  <h1>Semua tag</h1>
+  <p class="lede">{tags.length} tag</p>
+
+  {
+    tags.length === 0 ? (
+      <p class="empty">Belum ada tag.</p>
+    ) : (
+      <ul class="tag-list">
+        {tags.map((tag) => (
+          <li>
+            <a href={`/tag/${tag.slug}`}>{tag.label}</a>
+            <span class="tag-count">{tag.count}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <p style="margin-top:2.5rem"><a href="/">&larr; Kembali ke beranda</a></p>
+</BaseLayout>

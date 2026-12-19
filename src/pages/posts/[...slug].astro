@@ -1,0 +1,55 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCategory } from '../../consts';
+import { formatDate, getPublishedPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const category = getCategory(post.data.category);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article>
+    <header>
+      <div class="meta">
+        {
+          category && (
+            <a href={`/kategori/${category.slug}`}>{category.label}</a>
+          )
+        }
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        {
+          post.data.updatedDate && (
+            <span>Diperbarui {formatDate(post.data.updatedDate)}</span>
+          )
+        }
+      </div>
+      <h1>{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+      {
+        post.data.tags.length > 0 && (
+          <div class="meta">
+            {post.data.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        )
+      }
+    </header>
+
+    <hr />
+
+    <Content />
+  </article>
+
+  <p style="margin-top:3rem"><a href="/">&larr; Kembali ke beranda</a></p>
+</BaseLayout>

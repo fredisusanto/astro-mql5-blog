@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Cari" description="Pencarian tulisan di seluruh arsip blog.">
+  <h1>Cari tulisan</h1>
+  <p class="lede">Pencarian berjalan di browser Anda — indeks dimuat sekali saat halaman dibuka.</p>
+
+  <form class="search-form" role="search" onsubmit="return false">
+    <label for="search-input" class="sr-only">Kata kunci</label>
+    <input
+      id="search-input"
+      type="search"
+      placeholder="Misal: drawdown, mql5, sesi London…"
+      autocomplete="off"
+      autofocus
+    />
+  </form>
+
+  <p id="search-status" class="meta" aria-live="polite"></p>
+  <ul id="search-results" class="post-list"></ul>
+
+  <p style="margin-top:2.5rem"><a href="/">&larr; Kembali ke beranda</a></p>
+</BaseLayout>
+
+<script>
+  interface SearchEntry {
+    title: string;
+    description: string;
+    category: string;
+    tags: string[];
+    url: string;
+    date: string;
+    text: string;
+  }
+
+  const input = document.getElementById('search-input') as HTMLInputElement | null;
+  const statusEl = document.getElementById('search-status');
+  const resultsEl = document.getElementById('search-results');
+
+  let entries: (SearchEntry & { haystack: string })[] = [];
+
+  const escapeHtml = (value: string) =>
+    value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const render = (matches: SearchEntry[], query: string) => {
+    if (!resultsEl || !statusEl) return;
+
+    if (!query) {
+      statusEl.textContent = `${entries.length} tulisan tersedia. Ketik untuk menyaring.`;
+      resultsEl.innerHTML = '';
+      return;
+    }
+
+    statusEl.textContent =
+      matches.length === 0
+        ? `Tidak ada hasil untuk "${query}".`
+        : `${matches.length} hasil untuk "${query}".`;
+
+    resultsEl.innerHTML = matches
+      .map(
+        (entry) => `
+        <li class="post-card">
+          <div class="meta"><span>${escapeHtml(entry.category)}</span><time datetime="${entry.date}">${entry.date}</time></div>
+          <h2><a href="${entry.url}">${escapeHtml(entry.title)}</a></h2>
+          <p>${escapeHtml(entry.description)}</p>
+        </li>`,
+      )
+      .join('');
+  };
+
+  const search = (rawQuery: string) => {
+    const query = rawQuery.trim().toLowerCase();
+    if (!query) {
+      render([], '');
+      return;
+    }
+
+    const terms = query.split(/\s+/).filter(Boolean);
+    const matches = entries
+      .map((entry) => {
+        let score = 0;
+        for (const term of terms) {
+          if (entry.title.toLowerCase().includes(term)) score += 5;
+          if (entry.tags.some((tag) => tag.toLowerCase().includes(term))) score += 3;
+          if (entry.description.toLowerCase().includes(term)) score += 2;
+          if (entry.haystack.includes(term)) score += 1;
+        }
+        return { entry, score };
+      })
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 20)
+      .map((item) => item.entry);
+
+    render(matches, query);
+  };
+
+  const load = async () => {
+    if (!statusEl) return;
+    try {
+      const response = await fetch('/search-index.json');
+      if (!response.ok) throw new Error(String(response.status));
+      const data: SearchEntry[] = await response.json();
+      entries = data.map((entry) => ({
+        ...entry,
+        haystack: [entry.title, entry.description, entry.category, entry.tags.join(' '), entry.text]
+          .join(' ')
+          .toLowerCase(),
+      }));
+      render([], '');
+      if (input?.value) search(input.value);
+    } catch {
+      statusEl.textContent = 'Indeks pencarian gagal dimuat. Muat ulang halaman.';
+    }
+  };
+
+  input?.addEventListener('input', (event) => {
+    search((event.target as HTMLInputElement).value);
+  });
+
+  load();
+</script>
