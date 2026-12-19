@@ -2,7 +2,7 @@ export const SITE = {
   title: 'Trading Systems Notes',
   description:
     'Catatan engineering sistem trading: pengembangan MT5/MQL5, riset pasar, dan manajemen risiko.',
-  author: 'Nama Anda',
+  author: 'Fredi Susanto',
   lang: 'id',
 };
 

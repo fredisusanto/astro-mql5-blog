@@ -1,9 +1,9 @@
 import { defineConfig } from 'astro/config';
 import mql5Grammar from './src/shiki/mql5.tmLanguage.json';
 
-// Ganti dengan domain final Anda (dipakai untuk canonical URL & sitemap nanti).
+// Domain produksi (canonical URL, RSS & sitemap).
 export default defineConfig({
-  site: 'https://blog.example.com',
+  site: 'https://astro-mql5-blog.pages.dev',
   markdown: {
     // Shiki sudah bawaan Astro: tanpa dependency tambahan.
     // 'python' & 'cpp' sudah tersedia di Shiki; 'mql5' didaftarkan lewat grammar kustom di bawah.
