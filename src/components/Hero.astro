@@ -13,11 +13,11 @@ const { title, description, image, imageAlt = '' } = Astro.props;
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__copy">
-    <p class="hero__eyebrow">CATATAN ENGINEERING TRADING</p>
+    <p class="hero__eyebrow">&gt; catatan_engineering_trading // [MODE HACKER]</p>
     <h1 id="hero-title">{title}</h1>
     <p class="hero__description">{description}</p>
-    <p class="hero__byline">Oleh <strong>{SITE.author}</strong> — {SITE.affiliation}</p>
-    <a class="hero__link" href="/kategori/mt5-mql5">Jelajahi catatan <span aria-hidden="true">→</span></a>
+    <p class="hero__byline">operator: <strong>{SITE.author}</strong> // {SITE.affiliation}</p>
+    <a class="hero__link" href="/kategori/mt5-mql5">▶ eksekusi: jelajahi catatan</a>
   </div>
   <div class="hero__visual" aria-hidden={image ? undefined : 'true'}>
     {image ? (

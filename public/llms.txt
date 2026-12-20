@@ -1,0 +1,13 @@
+# Trading Systems Notes
+
+> Catatan engineering sistem trading oleh Fredi Susanto — Kantor Camat Bengalon,
+> Kutai Timur, Kalimantan Timur, Indonesia. Pengembangan Expert Advisor MT5/MQL5,
+> riset pasar, dan manajemen risiko dengan pendekatan pengujian berbasis data.
+
+Konten berbahasa Indonesia. Kategori: MT5 & MQL5 Dev, Market Research, Risk & Backtest.
+
+Halaman utama: https://astro-mql5-blog.pages.dev/
+RSS: https://astro-mql5-blog.pages.dev/rss.xml
+Sitemap: https://astro-mql5-blog.pages.dev/sitemap.xml
+
+Kontak: Fredi Susanto (Kantor Camat Bengalon).

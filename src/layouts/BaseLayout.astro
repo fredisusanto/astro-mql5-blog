@@ -29,8 +29,57 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.u
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE.title,
+      description: SITE.description,
+      url: String(canonical),
+      author: {
+        '@type': 'Person',
+        name: SITE.author,
+        affiliation: SITE.affiliation,
+      },
+      inLanguage: 'id-ID',
+    })} />
   </head>
   <body>
+    <canvas id="matrix-rain" aria-hidden="true"></canvas>
+    <script>
+      // Hujan Matrix — halus, hemat CPU, hormati reduced-motion
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const cv = document.getElementById('matrix-rain');
+        const ctx = cv.getContext('2d');
+        let cols, drops;
+        const resize = () => {
+          cv.width = window.innerWidth;
+          cv.height = window.innerHeight;
+          cols = Math.floor(cv.width / 16);
+          drops = Array.from({ length: cols }, () => Math.floor(Math.random() * -40));
+        };
+        resize();
+        window.addEventListener('resize', resize);
+        const chars = '01アイウエオカキクケコTradingRisk{}[]<>$#'.split('');
+        let last = 0;
+        const draw = (t) => {
+          if (t - last > 90) {
+            ctx.fillStyle = 'rgba(1, 10, 3, 0.12)';
+            ctx.fillRect(0, 0, cv.width, cv.height);
+            ctx.fillStyle = '#00ff41';
+            ctx.font = '13px monospace';
+            drops.forEach((y, i) => {
+              const ch = chars[Math.floor(Math.random() * chars.length)];
+              ctx.fillText(ch, i * 16, y * 16);
+              if (y * 16 > cv.height && Math.random() > 0.975) drops[i] = 0;
+              else drops[i]++;
+            });
+            last = t;
+          }
+          requestAnimationFrame(draw);
+        };
+        requestAnimationFrame(draw);
+      }
+    </script>
     <Header />
     <main>
       <slot />
