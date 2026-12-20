@@ -1,0 +1,161 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+const { title, description, image, imageAlt = '' } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__copy">
+    <p class="hero__eyebrow">CATATAN ENGINEERING TRADING</p>
+    <h1 id="hero-title">{title}</h1>
+    <p class="hero__description">{description}</p>
+    <a class="hero__link" href="/kategori/mt5-mql5">Jelajahi catatan <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="hero__visual" aria-hidden={image ? undefined : 'true'}>
+    {image ? (
+      <img src={image} alt={imageAlt} width="1024" height="576" fetchpriority="high" />
+    ) : (
+      <div class="hero__chart">
+        <span class="hero__chart-label">SYSTEMS / DATA / RISK</span>
+        <svg viewBox="0 0 480 260" role="presentation">
+          <path class="hero__grid" d="M0 40H480M0 100H480M0 160H480M0 220H480M60 0V260M160 0V260M260 0V260M360 0V260M460 0V260" />
+          <path class="hero__line" d="M8 202 62 180 104 194 151 126 197 145 241 88 292 112 334 65 378 86 427 40 472 54" />
+          <path class="hero__line hero__line--soft" d="M8 231 62 210 104 220 151 176 197 184 241 153 292 165 334 137 378 145 427 118 472 124" />
+        </svg>
+        <span class="hero__chart-value">RESEARCH → EXECUTION</span>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.9fr);
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 3.5rem);
+    margin: -0.5rem 0 3rem;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background:
+      radial-gradient(ellipse at 85% 50%, rgba(76, 194, 255, 0.12), transparent 55%),
+      var(--bg-soft);
+  }
+
+  .hero__eyebrow {
+    margin: 0 0 0.85rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero h1 {
+    max-width: 16ch;
+    margin: 0 0 0.85rem;
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    letter-spacing: -0.045em;
+  }
+
+  .hero__description {
+    max-width: 42ch;
+    color: var(--muted);
+  }
+
+  .hero__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+    font-weight: 650;
+  }
+
+  .hero__visual {
+    min-width: 0;
+  }
+
+  .hero__visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .hero__chart {
+    position: relative;
+    min-height: 15rem;
+    padding: 1rem;
+    overflow: hidden;
+    border: 1px solid rgba(76, 194, 255, 0.2);
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgba(13, 17, 23, 0.3), rgba(13, 17, 23, 0.85));
+  }
+
+  .hero__chart svg {
+    position: absolute;
+    inset: 12% 4% 12%;
+    width: 92%;
+    height: 76%;
+  }
+
+  .hero__grid {
+    fill: none;
+    stroke: rgba(154, 167, 180, 0.13);
+    stroke-width: 1;
+  }
+
+  .hero__line {
+    fill: none;
+    stroke: #4cc2ff;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3;
+    filter: drop-shadow(0 0 7px rgba(76, 194, 255, 0.45));
+  }
+
+  .hero__line--soft {
+    stroke: #4de0b5;
+    stroke-width: 2;
+    opacity: 0.55;
+    filter: none;
+  }
+
+  .hero__chart-label,
+  .hero__chart-value {
+    position: absolute;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero__chart-label {
+    top: 1rem;
+    left: 1rem;
+  }
+
+  .hero__chart-value {
+    right: 1rem;
+    bottom: 1rem;
+    color: #4de0b5;
+  }
+
+  @media (max-width: 680px) {
+    .hero {
+      grid-template-columns: 1fr;
+      margin-top: 0;
+    }
+
+    .hero__chart {
+      min-height: 12rem;
+    }
+  }
+</style>
