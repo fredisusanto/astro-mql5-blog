@@ -1,0 +1,106 @@
+---
+const REFERRAL_URL = 'https://one.exnessonelink.com/a/3xskp6r8ju';
+---
+
+<section class="partner" aria-labelledby="partner-title">
+  <div class="partner__card">
+    <img
+      class="partner__banner"
+      src="/images/partner-banner.png"
+      alt="Ilustrasi banteng emas di atas grafik candlestick — simbol pasar bull"
+      width="1360"
+      height="425"
+      loading="lazy"
+    />
+    <div class="partner__body">
+      <p class="partner__eyebrow">REKOMENDASI BROKER</p>
+      <h2 id="partner-title">Buka Akun Trading di Exness</h2>
+      <p class="partner__lede">
+        Akun yang saya pakai untuk semua eksperimen &amp; backtest di catatan ini.
+        Tersedia <strong>akun Standard Cent</strong> (cocok untuk uji strategi dengan modal
+        kecil), MetaTrader 5 penuh, deposit &amp; penarikan fleksibel.
+      </p>
+      <ul class="partner__list">
+        <li>MetaTrader 5 &amp; akun cent — ideal untuk menguji EA dengan risiko kecil</li>
+        <li>Spread kompetitif &amp; eksekusi cepat</li>
+        <li>Pendaftaran gratis, verifikasi mudah</li>
+      </ul>
+      <a
+        class="partner__cta"
+        href={REFERRAL_URL}
+        target="_blank"
+        rel="sponsored noopener"
+      >
+        Daftar Sekarang — Gratis →
+      </a>
+      <p class="partner__note">
+        Tautan afiliasi: saya menerima komisi jika Anda mendaftar melaluinya, tanpa
+        biaya tambahan apa pun untuk Anda.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .partner {
+    margin: 3rem 0;
+  }
+  .partner__card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-soft);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+  .partner__banner {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .partner__body {
+    padding: 1.5rem 1.4rem 1.6rem;
+  }
+  .partner__eyebrow {
+    margin: 0 0 0.3rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: #f0b429;
+    font-weight: 700;
+  }
+  .partner__body h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.35rem;
+  }
+  .partner__lede {
+    margin: 0 0 0.9rem;
+    color: var(--muted);
+  }
+  .partner__list {
+    margin: 0 0 1.2rem;
+    padding-left: 1.2rem;
+    color: var(--muted);
+  }
+  .partner__list li {
+    margin-bottom: 0.35rem;
+  }
+  .partner__cta {
+    display: inline-block;
+    padding: 0.75rem 1.4rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f0b429, #ff8c42);
+    color: #14171a !important;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .partner__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(240, 180, 41, 0.35);
+    text-decoration: none;
+  }
+  .partner__note {
+    margin: 0.9rem 0 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+</style>

@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import PartnerCTA from '../components/PartnerCTA.astro';
 import PostCard from '../components/PostCard.astro';
 import { CATEGORIES, SITE } from '../consts';
 import { getAllTags, getPublishedPosts } from '../lib/posts';
@@ -33,6 +34,8 @@ const heroImage = existsSync(fileURLToPath(heroImagePath))
       ))
     }
   </ul>
+
+  <PartnerCTA />
 
   <h2>Semua tulisan</h2>
   {
