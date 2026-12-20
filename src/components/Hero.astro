@@ -1,4 +1,6 @@
 ---
+import { SITE } from '../consts';
+
 interface Props {
   title: string;
   description: string;
@@ -14,6 +16,7 @@ const { title, description, image, imageAlt = '' } = Astro.props;
     <p class="hero__eyebrow">CATATAN ENGINEERING TRADING</p>
     <h1 id="hero-title">{title}</h1>
     <p class="hero__description">{description}</p>
+    <p class="hero__byline">Oleh <strong>{SITE.author}</strong> — {SITE.affiliation}</p>
     <a class="hero__link" href="/kategori/mt5-mql5">Jelajahi catatan <span aria-hidden="true">→</span></a>
   </div>
   <div class="hero__visual" aria-hidden={image ? undefined : 'true'}>
@@ -67,6 +70,17 @@ const { title, description, image, imageAlt = '' } = Astro.props;
   .hero__description {
     max-width: 42ch;
     color: var(--muted);
+  }
+
+  .hero__byline {
+    margin: -0.4rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .hero__byline strong {
+    color: var(--text);
+    font-weight: 600;
   }
 
   .hero__link {

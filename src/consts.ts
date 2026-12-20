@@ -3,6 +3,7 @@ export const SITE = {
   description:
     'Catatan engineering sistem trading: pengembangan MT5/MQL5, riset pasar, dan manajemen risiko.',
   author: 'Fredi Susanto',
+  affiliation: 'Kantor Camat Bengalon, Kutai Timur',
   lang: 'id',
 };
 
